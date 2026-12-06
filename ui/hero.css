@@ -162,3 +162,27 @@
   font: 500 13px var(--font);
   cursor: pointer;
 }
+
+/* A phone: the column becomes a strip across the top, the page the rest. */
+@media (max-width: 640px) {
+  .shell { flex-direction: column; }
+  .side {
+    width: 100%;
+    height: auto;
+    max-height: 46vh;
+    padding: 10px 8px 6px;
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .lights { display: none; }
+  .tools { padding: 0 6px 10px; }
+  .tool { width: 36px; height: 36px; } /* a fingertip, not a pointer */
+  .rows { flex-direction: row; overflow-x: auto; gap: 6px; }
+  .row { flex: none; max-width: 62vw; }
+  .side-foot { display: none; }
+  .page { min-height: 0; }
+  .sheet { width: auto; padding: 24px 18px; }
+  .hero { padding: 20px 18px; }
+  .hero-go input { font-size: 16px; } /* no pinch-zoom on focus */
+  .hunt { padding: 14px 16px; font-size: 16px; }
+}

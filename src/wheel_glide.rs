@@ -39,7 +39,7 @@ impl Spring {
         let w = 1.0 / TAU;
         let decay = (-w * dt).exp();
 
-        let mut axis = |moved: &mut f64, target: f64, velocity: &mut f64| {
+        let axis = |moved: &mut f64, target: f64, velocity: &mut f64| {
             let d0 = *moved - target;
             let c = *velocity + w * d0;
             *moved = target + (d0 + c * dt) * decay;

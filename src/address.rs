@@ -184,7 +184,7 @@ fn parts(page: &str) -> Option<(String, String, String, Option<String>, Option<S
 /// A page's address as the field shows it for editing: the scheme is left
 /// off only when the field would put that very scheme back.
 pub fn editable(page: &str) -> String {
-    let Some((scheme, rest, path, query, fragment)) = parts(page) else {
+    let Some((scheme, _rest, path, query, fragment)) = parts(page) else {
         return page.to_string();
     };
     if !page.to_lowercase().starts_with(&format!("{}://", scheme)) {

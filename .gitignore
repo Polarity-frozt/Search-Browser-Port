@@ -1,2 +1,8 @@
 /target
+/dist
 *.pdb
+/android/app/build
+/android/build
+/android/.gradle
+/android/local.properties
+/android/app/src/main/jniLibs

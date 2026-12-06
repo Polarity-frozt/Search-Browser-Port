@@ -178,11 +178,9 @@ fn attribute(attrs: &str, name: &str) -> Option<String> {
     while let Some(at) = lower[from..].find(&name).map(|a| from + a) {
         let after_name = at + name.len();
         let starts_ok = at == 0 || !lower.as_bytes()[at - 1].is_ascii_alphanumeric();
-        let mut rest = &attrs[after_name..];
-        let mut trimmed = rest.trim_start();
+        let mut trimmed = attrs[after_name..].trim_start();
         if starts_ok && trimmed.starts_with('=') {
-            trimmed = &trimmed[1..];
-            trimmed = trimmed.trim_start();
+            trimmed = trimmed[1..].trim_start();
             let value = if let Some(inner) = trimmed.strip_prefix('"') {
                 inner.split('"').next().unwrap_or("")
             } else if let Some(inner) = trimmed.strip_prefix('\'') {
@@ -192,8 +190,6 @@ fn attribute(attrs: &str, name: &str) -> Option<String> {
             };
             return Some(decode(value));
         }
-        rest = "";
-        let _ = rest;
         from = after_name;
     }
     None

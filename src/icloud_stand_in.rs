@@ -7,7 +7,7 @@
 //! shape with the data hex-encoded, so no JSON crate is needed.
 
 use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 pub struct ICloudFolderEngine {
